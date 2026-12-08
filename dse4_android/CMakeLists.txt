@@ -7,7 +7,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 # strip unused code, enable LTO, arm64 tuning
 add_compile_options(
     -O3
-    -fvisibility=hidden
+    -fvisibility=default
     -ffunction-sections
     -fdata-sections
     -flto
