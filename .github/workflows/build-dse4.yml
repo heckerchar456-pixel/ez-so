@@ -1,0 +1,30 @@
+name: Build DSE4 Android
+
+on:
+  push:
+    paths: ['dse4_android/**']
+  workflow_dispatch:
+
+jobs:
+  build-dse4:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup NDK r26d
+        run: |
+          $ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager \
+            "ndk;26.3.11579264"
+          echo "NDK_PATH=$ANDROID_SDK_ROOT/ndk/26.3.11579264" >> $GITHUB_ENV
+
+      - name: Build libdse4.so
+        run: |
+          cd dse4_android
+          chmod +x build_ndk.sh
+          ./build_ndk.sh $NDK_PATH
+
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: libdse4-android
+          path: dse4_android/jniLibs/
