@@ -382,16 +382,12 @@ extern "C" int DSESetDBMPath(const char* dbmPath, int flags) {
     // replace .ddb extension with .ddi if needed
     char ddiPath[1024];
     strncpy(ddiPath, dbmPath, sizeof(ddiPath)-1);
+    ddiPath[sizeof(ddiPath)-1] = 0;
     char* ext = strrchr(ddiPath, '.');
     if (ext) strcpy(ext, ".ddi");
 
     // try DDB first (full format with real voice data)
     if (g_ddbBank) { ddb_free(g_ddbBank); g_ddbBank = nullptr; }
-    // build .ddi path from .ddb path
-    char ddiPath[1024];
-    strncpy(ddiPath, dbmPath, sizeof(ddiPath)-1);
-    char* ext = strrchr(ddiPath, '.');
-    if (ext) strcpy(ext, ".ddi");
     g_ddbBank = ddb_load(dbmPath, ddiPath);
     if (g_ddbBank && g_ddbBank->phonemeCount > 0)
         LOGI("DSESetDBMPath: DDB loaded (%d phonemes)", g_ddbBank->phonemeCount);
